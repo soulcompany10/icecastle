@@ -354,16 +354,7 @@
       </div>
       <div class="video-grid">
         <div class="video-stage">
-        <div class="video-frame" id="ytFrame">
-          <iframe id="ytPlayer"
-            src="https://www.youtube-nocookie.com/embed/AKMVQ10h-Qc?enablejsapi=1&amp;rel=0"
-            title="icecastle — Hypocrisy (official music video)"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen></iframe>
-        </div>
-        <div class="video-fallback" id="ytFallback" hidden>
+        <div class="video-fallback" id="ytFallback">
           <a href="https://www.youtube.com/watch?v=AKMVQ10h-Qc" target="_blank" rel="noopener" aria-label="Play Hypocrisy on YouTube">
             <img src="assets/hypocrisy-video.jpg" width="1280" height="720" loading="lazy" alt="Still from the Hypocrisy music video">
             <span class="play" aria-hidden="true">
@@ -418,20 +409,6 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // If the owner has turned off embedding for the video, the player reports an
-  // error: swap it for a poster that opens the video on YouTube instead.
-  (function () {
-    var frame = document.getElementById('ytFrame');
-    var fallback = document.getElementById('ytFallback');
-    if (!frame || !fallback) return;
-    window.addEventListener('message', function (e) {
-      if (!/(^|\.)youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
-      var d;
-      try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
-      if (d && d.event === 'onError') { frame.hidden = true; fallback.hidden = false; }
-    });
-  })();
 </script>
 </body>
 </html>
