@@ -170,6 +170,7 @@
 
   /* ---------- video ---------- */
   .video-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:center}
+  .video-stage{position:relative}
   .video-frame{
     position:relative;border-radius:16px;overflow:hidden;
     border:1px solid var(--line-strong);
@@ -178,6 +179,24 @@
     aspect-ratio:16/9;
   }
   .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-fallback{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-strong);box-shadow:0 30px 70px -40px rgba(90,170,235,.7);aspect-ratio:16/9;background:#000}
+  .video-fallback[hidden]{display:none}
+  .video-fallback a{position:absolute;inset:0;display:block}
+  .video-fallback img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .2s ease}
+  .video-fallback a:hover img{opacity:1}
+  .video-fallback .play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:74px;height:74px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(5,10,22,.55);border:1px solid rgba(255,255,255,.5);
+    backdrop-filter:blur(4px);color:#fff;
+  }
+  .video-fallback .play svg{width:30px;height:30px;margin-left:4px}
+  .video-fallback .play-label{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;
+    background:rgba(5,10,22,.55);border-radius:999px;padding:5px 12px;
+  }
   .video-copy h3{margin:0 0 12px;font-family:var(--serif);font-weight:400;font-size:1.7rem}
   .video-copy p{color:var(--muted);margin:0 0 20px;font-size:.98rem}
   .video-meta{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 22px}
@@ -270,7 +289,7 @@
       <h1 id="hero-title">icecastle</h1>
       <p class="tagline">
         Five songs about going, waiting, and coming back.
-        <span>Written in a small room in Seoul.</span>
+        <span>Written in Seoul.</span>
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://www.youtube.com/watch?v=AKMVQ10h-Qc" target="_blank" rel="noopener">
@@ -334,15 +353,27 @@
         <span class="count">Official music video</span>
       </div>
       <div class="video-grid">
-        <div class="video-frame">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/AKMVQ10h-Qc"
+        <div class="video-stage">
+        <div class="video-frame" id="ytFrame">
+          <iframe id="ytPlayer"
+            src="https://www.youtube-nocookie.com/embed/AKMVQ10h-Qc?enablejsapi=1&amp;rel=0"
             title="icecastle — Hypocrisy (official music video)"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen></iframe>
         </div>
+        <div class="video-fallback" id="ytFallback" hidden>
+          <a href="https://www.youtube.com/watch?v=AKMVQ10h-Qc" target="_blank" rel="noopener" aria-label="Play Hypocrisy on YouTube">
+            <img src="assets/hypocrisy-video.jpg" width="1280" height="720" loading="lazy" alt="Still from the Hypocrisy music video">
+            <span class="play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </span>
+            <span class="play-label">Play on YouTube</span>
+          </a>
+        </div>
+        </div>
+
         <div class="video-copy">
           <h3>Hypocrisy</h3>
           <p class="video-meta">2:02 · Eastcoast hip hop</p>
@@ -357,7 +388,7 @@
     <div class="wrap about-grid">
       <h2 id="about-title">About</h2>
       <div>
-        <p class="quote">“A castle is just a place you build so someone can knock on the door.”</p>
+        <p class="quote">A castle is a place you build so that someone can knock on the door.</p>
         <p>icecastle is a one-person project. The lyrics, the titles and the stories behind the videos are written by the artist; the production is made with AI music tools and then shaped, edited and released by hand.</p>
         <p>Five songs so far, moving between indie, dream pop and Eastcoast hip hop. They share one habit: start with a plain sentence, then let the music take as long as it needs to say it.</p>
         <p class="fine">New songs and videos are published on the official YouTube channel.</p>
@@ -387,6 +418,20 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // If the owner has turned off embedding for the video, the player reports an
+  // error: swap it for a poster that opens the video on YouTube instead.
+  (function () {
+    var frame = document.getElementById('ytFrame');
+    var fallback = document.getElementById('ytFallback');
+    if (!frame || !fallback) return;
+    window.addEventListener('message', function (e) {
+      if (!/(^|\.)youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+      var d;
+      try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+      if (d && d.event === 'onError') { frame.hidden = true; fallback.hidden = false; }
+    });
+  })();
 </script>
 </body>
 </html>
