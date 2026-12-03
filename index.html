@@ -320,7 +320,7 @@
   }
   .short-card .play svg{width:14px;height:14px;margin-left:2px}
   .short-card .cap{display:flex;flex-direction:column;gap:3px;text-align:center}
-  .short-card .cap .t{font-family:var(--serif);font-size:.8rem;line-height:1.28;color:var(--ink)}
+  .short-card .cap .t{font-family:var(--serif);font-size:.8rem;line-height:1.28;color:var(--ink);min-height:2.56em}
   .short-card .cap .g{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ice);opacity:.85}
 
   /* ---------- shorts modal ---------- */
@@ -329,7 +329,7 @@
     width:auto;max-width:92vw;max-height:none;overflow:visible;
   }
   dialog.short-modal::backdrop{background:rgba(3,7,16,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .short-modal-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .short-modal-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:max-content;max-width:92vw}
   .short-modal-inner video{
     height:min(72vh,640px);width:auto;max-width:92vw;aspect-ratio:9/16;
     border-radius:16px;background:#000;border:1px solid rgba(160,205,255,.28);
@@ -368,6 +368,16 @@
     .track-actions{gap:8px}
     .preview .bar{width:64px}
     .footer-bottom{font-size:.72rem}
+  }
+  @media (max-height:880px) and (min-width:700px){
+    .hero .wrap{padding-top:clamp(38px,6.5vh,70px);padding-bottom:clamp(34px,5vh,54px)}
+    .hero h1{font-size:clamp(2.6rem,8.4vw,5rem)}
+    .hero .tagline{margin-top:18px}
+    .hero-actions{margin-top:24px}
+    .hero-note{margin-top:16px}
+    .hero-shorts{margin-top:22px}
+    .shorts-label{margin-bottom:12px}
+    .shorts-row{max-width:600px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -432,7 +442,7 @@
       <p class="hero-note">Full songs on Spotify &amp; Apple Music</p>
 
       <div class="hero-shorts">
-        <p class="shorts-label">Shorts · 20-second previews · tap to play</p>
+        <p class="shorts-label">Shorts · 20-second previews</p>
         <div class="shorts-row">
           <div class="short-card">
             <button type="button" data-src="assets/previews/shorts-hypocrisy.mp4" data-title="Hypocrisy" data-genre="East Coast Hip Hop · 2:01" aria-label="Play the 20-second shorts preview of Hypocrisy">
