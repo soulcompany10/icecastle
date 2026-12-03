@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>icecastle — official site</title>
-<meta name="description" content="icecastle: indie, dream pop and Eastcoast hip hop from Seoul. Listen to 20-second previews of every song, and stream the singles on Spotify and Apple Music.">
+<meta name="description" content="icecastle: indie, dream pop, city pop, R&amp;B, rock, EDM and Eastcoast hip hop from Seoul. Listen to 20-second previews of every song, and stream the singles on Spotify and Apple Music.">
 <link rel="canonical" href="https://soulcompany10.github.io/icecastle/">
 <meta name="theme-color" content="#050a16">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="icecastle">
 <meta property="og:title" content="icecastle — official site">
-<meta property="og:description" content="Five released singles of indie, dream pop and Eastcoast hip hop, plus the new song Palace of Fantasy. 20-second previews and streaming links.">
+<meta property="og:description" content="Five released singles of indie, dream pop, city pop, R&amp;B, rock, EDM and Eastcoast hip hop, plus the new song Palace of Fantasy. 20-second previews and streaming links.">
 <meta property="og:url" content="https://soulcompany10.github.io/icecastle/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a16'/%3E%3Cg stroke='%238fd3ff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 12v40M14 22l36 20M50 22L14 42'/%3E%3C/g%3E%3C/svg%3E">
@@ -295,6 +295,57 @@
   }
   .footer-note{margin:26px 0 0;font-size:.78rem;color:var(--faint);max-width:70ch}
 
+  /* ---------- hero shorts previews ---------- */
+  .hero-shorts{margin-top:clamp(28px,4.6vh,42px)}
+  .shorts-label{
+    margin:0 0 16px;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);
+  }
+  .shorts-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:680px;margin:0 auto}
+  .short-card{display:flex;flex-direction:column;gap:9px;min-width:0}
+  .short-card button{
+    -webkit-appearance:none;appearance:none;padding:0;border:0;background:none;cursor:pointer;
+    position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;
+    border:1px solid rgba(160,205,255,.22);
+    box-shadow:0 18px 40px -26px rgba(90,170,235,.8);
+    transition:transform .2s ease,border-color .2s ease;
+  }
+  .short-card button:hover{transform:translateY(-3px);border-color:rgba(143,211,255,.55)}
+  .short-card img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .2s ease,transform .5s ease}
+  .short-card button:hover img{opacity:1;transform:scale(1.03)}
+  .short-card .play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(5,10,22,.55);border:1px solid rgba(255,255,255,.55);
+    backdrop-filter:blur(3px);color:#fff;
+  }
+  .short-card .play svg{width:14px;height:14px;margin-left:2px}
+  .short-card .cap{display:flex;flex-direction:column;gap:3px;text-align:center}
+  .short-card .cap .t{font-family:var(--serif);font-size:.8rem;line-height:1.28;color:var(--ink)}
+  .short-card .cap .g{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ice);opacity:.85}
+
+  /* ---------- shorts modal ---------- */
+  dialog.short-modal{
+    margin:auto;padding:0;border:0;background:transparent;color:var(--ink);
+    width:auto;max-width:92vw;max-height:none;overflow:visible;
+  }
+  dialog.short-modal::backdrop{background:rgba(3,7,16,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .short-modal-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .short-modal-inner video{
+    height:min(72vh,640px);width:auto;max-width:92vw;aspect-ratio:9/16;
+    border-radius:16px;background:#000;border:1px solid rgba(160,205,255,.28);
+    box-shadow:0 40px 90px -40px rgba(90,170,235,.85);
+  }
+  .short-modal-cap{text-align:center;display:flex;flex-direction:column;gap:4px}
+  .short-modal-cap strong{font-family:var(--serif);font-weight:400;font-size:1.1rem}
+  .short-modal-cap span{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);opacity:.85}
+  .short-close{
+    position:absolute;top:-44px;right:0;
+    -webkit-appearance:none;appearance:none;width:34px;height:34px;border-radius:50%;
+    border:1px solid rgba(160,205,255,.35);background:rgba(5,10,22,.6);color:var(--ink);
+    font-size:1rem;line-height:1;cursor:pointer;display:grid;place-items:center;
+  }
+  .short-close:hover{border-color:var(--ice);color:#fff}
+
   /* ---------- responsive ---------- */
   @media (max-width:820px){
     .nav{gap:16px}
@@ -309,6 +360,9 @@
     .brand{font-size:1rem;letter-spacing:.1em}
     .nav .nav-cta{padding:6px 12px;font-size:.82rem}
     .hero-actions .btn{width:100%;justify-content:center}
+    .shorts-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px;padding:2px 18px 8px}
+    .short-card{flex:0 0 106px;scroll-snap-align:start}
+    .short-card .cap .t{font-size:.74rem}
     .track{grid-template-columns:34px 1fr auto;padding:20px 0}
     .track .blurb{font-size:.9rem}
     .track-actions{gap:8px}
@@ -328,7 +382,7 @@
   "@type":"MusicGroup",
   "name":"icecastle",
   "url":"https://soulcompany10.github.io/icecastle/",
-  "genre":["Indie","Dream Pop","Eastcoast Hip Hop"],
+  "genre":["Indie","Dream Pop","City Pop","R&B","Rock","EDM","Eastcoast Hip Hop"],
   "sameAs":[
     "https://www.youtube.com/@icecastlemusic",
     "https://open.spotify.com/artist/5RXkSGfdiQGZ4tL8o5khtB",
@@ -362,7 +416,7 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap fade">
-      <p class="eyebrow">Indie · Dream Pop · Eastcoast Hip Hop</p>
+      <p class="eyebrow">Indie · Dream Pop · City Pop · R&amp;B · Rock · EDM · Eastcoast Hip Hop</p>
       <h1 id="hero-title">icecastle</h1>
       <p class="tagline">
         Six songs about going, waiting, and coming back.
@@ -376,6 +430,47 @@
         <a class="btn btn-ghost" href="#music">Hear 20-second previews</a>
       </div>
       <p class="hero-note">Full songs on Spotify &amp; Apple Music</p>
+
+      <div class="hero-shorts">
+        <p class="shorts-label">Shorts · 20-second previews · tap to play</p>
+        <div class="shorts-row">
+          <div class="short-card">
+            <button type="button" data-src="assets/previews/shorts-hypocrisy.mp4" data-title="Hypocrisy" data-genre="East Coast Hip Hop · 2:01" aria-label="Play the 20-second shorts preview of Hypocrisy">
+              <img src="assets/previews/shorts-hypocrisy.jpg" alt="" width="360" height="640" loading="lazy">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="cap"><span class="t">Hypocrisy</span><span class="g">East Coast Hip Hop</span></p>
+          </div>
+          <div class="short-card">
+            <button type="button" data-src="assets/previews/shorts-the-compass-in-my-heart.mp4" data-title="The Compass in My Heart" data-genre="R&amp;B · 5:20" aria-label="Play the 20-second shorts preview of The Compass in My Heart">
+              <img src="assets/previews/shorts-the-compass-in-my-heart.jpg" alt="" width="360" height="640" loading="lazy">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="cap"><span class="t">The Compass in My Heart</span><span class="g">R&amp;B</span></p>
+          </div>
+          <div class="short-card">
+            <button type="button" data-src="assets/previews/shorts-send-me-a-message.mp4" data-title="Send Me a Message" data-genre="Rock · 3:04" aria-label="Play the 20-second shorts preview of Send Me a Message">
+              <img src="assets/previews/shorts-send-me-a-message.jpg" alt="" width="360" height="640" loading="lazy">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="cap"><span class="t">Send Me a Message</span><span class="g">Rock</span></p>
+          </div>
+          <div class="short-card">
+            <button type="button" data-src="assets/previews/shorts-take-me-to-your-castle.mp4" data-title="Take Me to Your Castle" data-genre="City Pop · 3:02" aria-label="Play the 20-second shorts preview of Take Me to Your Castle">
+              <img src="assets/previews/shorts-take-me-to-your-castle.jpg" alt="" width="360" height="640" loading="lazy">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="cap"><span class="t">Take Me to Your Castle</span><span class="g">City Pop</span></p>
+          </div>
+          <div class="short-card">
+            <button type="button" data-src="assets/previews/shorts-palace-of-fantasy.mp4" data-title="Palace of Fantasy" data-genre="EDM · 4:00" aria-label="Play the 20-second shorts preview of Palace of Fantasy">
+              <img src="assets/previews/shorts-palace-of-fantasy.jpg" alt="" width="360" height="640" loading="lazy">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <p class="cap"><span class="t">Palace of Fantasy</span><span class="g">EDM</span></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -546,7 +641,7 @@
       <div>
         <p class="quote">A castle is a place you build so that someone can knock on the door.</p>
         <p>icecastle is a one-person project. The lyrics, the titles and the stories behind the videos are written by the artist; the production is made with AI music tools and then shaped, edited and released by hand.</p>
-        <p>Five singles so far, moving between indie, dream pop and Eastcoast hip hop, and a sixth song, <em>Palace of Fantasy</em>, just finished. They share one habit: start with a plain sentence, then let the music take as long as it needs to say it.</p>
+        <p>Five singles so far, moving between indie, dream pop, city pop, R&amp;B, rock, EDM and Eastcoast hip hop, and a sixth song, <em>Palace of Fantasy</em>, just finished. They share one habit: start with a plain sentence, then let the music take as long as it needs to say it.</p>
         <p class="fine">New songs and videos are published on the official YouTube channel.</p>
       </div>
     </div>
@@ -574,6 +669,17 @@
     </div>
   </div>
 </footer>
+
+<dialog id="shortModal" class="short-modal" aria-labelledby="shortModalTitle">
+  <div class="short-modal-inner">
+    <button class="short-close" type="button" aria-label="Close preview">✕</button>
+    <video id="shortVideo" playsinline controls preload="none" width="720" height="1280"></video>
+    <div class="short-modal-cap">
+      <strong id="shortModalTitle">Preview</strong>
+      <span id="shortModalGenre">20-second short</span>
+    </div>
+  </div>
+</dialog>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -670,6 +776,41 @@
     try { audio.currentTime = 0; } catch (e) {}
     reset(b);
   });
+
+  document.addEventListener('icecastle:pausepreview', function () { audio.pause(); });
+})();
+</script>
+<script>
+(function () {
+  var dialog = document.getElementById('shortModal');
+  var video = document.getElementById('shortVideo');
+  var capTitle = document.getElementById('shortModalTitle');
+  var capGenre = document.getElementById('shortModalGenre');
+  if (!dialog || !video) return;
+
+  function stop() {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+
+  [].slice.call(document.querySelectorAll('.short-card button')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      video.pause();
+      video.src = btn.getAttribute('data-src');
+      capTitle.textContent = btn.getAttribute('data-title');
+      capGenre.textContent = btn.getAttribute('data-genre');
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      document.dispatchEvent(new CustomEvent('icecastle:pausepreview'));
+    });
+  });
+
+  dialog.addEventListener('close', stop);
+  dialog.querySelector('.short-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
 })();
 </script>
 </body>
