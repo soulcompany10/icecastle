@@ -665,9 +665,10 @@
   });
 
   audio.addEventListener('ended', function () {
-    if (!current) return;
-    reset(current);
-    audio.currentTime = 0;
+    var b = current;
+    current = null;
+    try { audio.currentTime = 0; } catch (e) {}
+    reset(b);
   });
 })();
 </script>
