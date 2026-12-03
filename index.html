@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>icecastle — official site</title>
-<meta name="description" content="icecastle: five songs of indie, dream pop and Eastcoast hip hop. Watch the official music video for Hypocrisy on YouTube.">
+<meta name="description" content="icecastle: indie, dream pop and Eastcoast hip hop from Seoul. Listen to 20-second previews of every song, and stream the singles on Spotify and Apple Music.">
 <link rel="canonical" href="https://soulcompany10.github.io/icecastle/">
 <meta name="theme-color" content="#050a16">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="icecastle">
 <meta property="og:title" content="icecastle — official site">
-<meta property="og:description" content="Five songs of indie, dream pop and Eastcoast hip hop. Start the adventure, Take me to your castle, Send me a message, The Compass in My Heart, Hypocrisy.">
+<meta property="og:description" content="Five released singles of indie, dream pop and Eastcoast hip hop, plus the new song Palace of Fantasy. 20-second previews and streaming links.">
 <meta property="og:url" content="https://soulcompany10.github.io/icecastle/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a16'/%3E%3Cg stroke='%238fd3ff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 12v40M14 22l36 20M50 22L14 42'/%3E%3C/g%3E%3C/svg%3E">
@@ -142,6 +142,17 @@
   .section-head .count{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
   .lead{max-width:60ch;color:#c2d3e6;font-size:1.04rem;margin:0 0 36px}
 
+  /* ---------- listen-anywhere strip ---------- */
+  .listen{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 34px}
+  .listen .listen-label{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+  .listen a{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line-strong);border-radius:999px;
+    padding:9px 18px;font-size:.88rem;color:var(--ink);font-weight:600;
+  }
+  .listen a:hover{border-color:var(--ice);background:rgba(143,211,255,.07);color:#fff}
+  .listen a svg{width:15px;height:15px;flex:none}
+
   /* ---------- tracks ---------- */
   .tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
   .track{
@@ -167,6 +178,65 @@
     border:1px solid rgba(143,211,255,.3);border-radius:999px;padding:3px 10px;
   }
   .track .flag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ice)}
+  .track .flag.new{color:#ffd9a8;border-color:rgba(255,206,150,.35)}
+  .track .flag.new::before{background:#ffd9a8}
+
+  /* ---------- preview player ---------- */
+  .track-actions{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:16px}
+  .preview{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--line-strong);border-radius:999px;
+    padding:5px 15px 5px 5px;
+    background:rgba(143,211,255,.05);
+    transition:border-color .18s ease,background .18s ease;
+  }
+  .preview:hover{border-color:rgba(143,211,255,.45)}
+  .preview.is-playing{border-color:var(--ice);background:rgba(143,211,255,.1)}
+  .preview button{
+    -webkit-appearance:none;appearance:none;
+    width:32px;height:32px;flex:none;border-radius:50%;
+    border:1px solid rgba(143,211,255,.55);
+    background:rgba(143,211,255,.14);
+    color:var(--ice);
+    display:grid;place-items:center;
+    cursor:pointer;padding:0;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .preview button:hover{background:var(--ice);color:#04121f;border-color:var(--ice)}
+  .preview button svg{width:12px;height:12px;display:block}
+  .preview button .icon-pause{display:none}
+  .preview.is-playing button .icon-play{display:none}
+  .preview.is-playing button .icon-pause{display:block}
+  .preview .bar{
+    position:relative;width:84px;height:4px;border-radius:99px;
+    background:rgba(160,205,255,.22);overflow:hidden;flex:none;
+  }
+  .preview .bar i{
+    position:absolute;inset:0 auto 0 0;width:0;
+    background:linear-gradient(90deg,#7ecbfa,#d6f1ff);
+    border-radius:99px;
+  }
+  .preview .time{
+    font-size:.72rem;letter-spacing:.08em;color:var(--muted);
+    font-variant-numeric:tabular-nums;min-width:4.4em;text-align:right;
+  }
+  .preview.is-playing .time{color:var(--ice-soft)}
+  .store{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.76rem;letter-spacing:.06em;
+    color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;
+    transition:color .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .store:hover{color:#fff;border-color:var(--ice);background:rgba(143,211,255,.07)}
+  .store svg{width:13px;height:13px;flex:none}
+  .store .ext{font-size:.72em;opacity:.7}
+  .no-preview{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.74rem;letter-spacing:.08em;color:var(--faint);
+    border:1px dashed var(--line);border-radius:999px;padding:6px 13px;
+  }
 
   /* ---------- video ---------- */
   .video-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:center}
@@ -223,6 +293,7 @@
     margin-top:34px;padding-top:22px;border-top:1px solid var(--line);
     font-size:.78rem;color:var(--faint);letter-spacing:.04em;
   }
+  .footer-note{margin:26px 0 0;font-size:.78rem;color:var(--faint);max-width:70ch}
 
   /* ---------- responsive ---------- */
   @media (max-width:820px){
@@ -240,6 +311,8 @@
     .hero-actions .btn{width:100%;justify-content:center}
     .track{grid-template-columns:34px 1fr auto;padding:20px 0}
     .track .blurb{font-size:.9rem}
+    .track-actions{gap:8px}
+    .preview .bar{width:64px}
     .footer-bottom{font-size:.72rem}
   }
   @media (prefers-reduced-motion:reduce){
@@ -256,13 +329,17 @@
   "name":"icecastle",
   "url":"https://soulcompany10.github.io/icecastle/",
   "genre":["Indie","Dream Pop","Eastcoast Hip Hop"],
-  "sameAs":["https://www.youtube.com/@icecastlemusic"],
+  "sameAs":[
+    "https://www.youtube.com/@icecastlemusic",
+    "https://open.spotify.com/artist/5RXkSGfdiQGZ4tL8o5khtB",
+    "https://music.apple.com/us/artist/icecastle/6787643953"
+  ],
   "track":[
-    {"@type":"MusicRecording","name":"Start the adventure","duration":"PT4M1S"},
-    {"@type":"MusicRecording","name":"Take me to your castle","duration":"PT3M3S"},
-    {"@type":"MusicRecording","name":"Send me a message","duration":"PT3M5S"},
-    {"@type":"MusicRecording","name":"The Compass in My Heart","duration":"PT5M21S"},
-    {"@type":"MusicRecording","name":"Hypocrisy","duration":"PT2M2S"}
+    {"@type":"MusicRecording","name":"Start the adventure","duration":"PT4M0S"},
+    {"@type":"MusicRecording","name":"Take me to your castle","duration":"PT3M2S"},
+    {"@type":"MusicRecording","name":"Send me a message","duration":"PT3M4S"},
+    {"@type":"MusicRecording","name":"The Compass in My Heart","duration":"PT5M20S"},
+    {"@type":"MusicRecording","name":"Hypocrisy","duration":"PT2M1S"}
   ]
 }
 </script>
@@ -288,7 +365,7 @@
       <p class="eyebrow">Indie · Dream Pop · Eastcoast Hip Hop</p>
       <h1 id="hero-title">icecastle</h1>
       <p class="tagline">
-        Five songs about going, waiting, and coming back.
+        Six songs about going, waiting, and coming back.
         <span>Written in Seoul.</span>
       </p>
       <div class="hero-actions">
@@ -296,9 +373,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
           Watch “Hypocrisy”
         </a>
-        <a class="btn btn-ghost" href="#music">Listen to the five songs</a>
+        <a class="btn btn-ghost" href="#music">Hear 20-second previews</a>
       </div>
-      <p class="hero-note">Official music video · YouTube</p>
+      <p class="hero-note">Full songs on Spotify &amp; Apple Music</p>
     </div>
   </section>
 
@@ -306,42 +383,131 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="music-title">Music</h2>
-        <span class="count">Five released songs</span>
+        <span class="count">Five singles · one new song</span>
       </div>
-      <p class="lead">Every song starts from a sentence someone could say out loud — then the arrangement decides how long that sentence is allowed to hang in the air.</p>
+      <p class="lead">Every song starts from a sentence someone could say out loud — then the arrangement decides how long that sentence is allowed to hang in the air. Each track below plays a 20-second preview; the full songs stream on Spotify and Apple Music.</p>
+
+      <div class="listen">
+        <span class="listen-label">Full songs</span>
+        <a href="https://open.spotify.com/artist/5RXkSGfdiQGZ4tL8o5khtB" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.8.8 0 0 1-1.1.3c-3-1.8-6.7-2.2-11.1-1.2a.8.8 0 1 1-.3-1.5c4.8-1.1 8.9-.6 12.2 1.4.4.2.5.7.3 1zm1.2-2.9a1 1 0 0 1-1.3.3c-3.4-2.1-8.5-2.7-12.5-1.5a1 1 0 1 1-.6-1.9c4.6-1.4 10.3-.7 14.2 1.7.4.3.6.9.2 1.4zm.1-3a1.2 1.2 0 0 1-1.6.4C12.4 8.7 6.6 8.5 2.7 9.7a1.2 1.2 0 1 1-.7-2.3C6.5 6 12.9 6.2 17.5 8.9c.6.3.8 1.1.4 1.6z"/></svg>
+          Spotify
+        </a>
+        <a href="https://music.apple.com/us/artist/icecastle/6787643953" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 3.2 8.6 5.1c-.5.1-.8.5-.8 1v8.1a2.7 2.7 0 1 0 1.6 2.5V8.3l6.2-1.5v5.3a2.7 2.7 0 1 0 1.6 2.5V4.2c0-.7-.7-1.2-1.4-1z"/></svg>
+          Apple Music
+        </a>
+      </div>
 
       <ol class="tracks">
+
         <li class="track">
           <span class="num">01</span>
           <span class="title">Start the adventure</span>
-          <span class="dur">4:01</span>
+          <span class="dur">4:00</span>
           <p class="blurb">The opening track — the sound of deciding to go.</p>
+          <div class="track-actions">
+            <span class="no-preview">Preview not available yet</span>
+            <a class="store" href="https://open.spotify.com/track/6pdbz1ReMzfCA6HSbz2uUU" target="_blank" rel="noopener">Spotify <span class="ext">↗</span></a>
+            <a class="store" href="https://music.apple.com/us/album/start-the-adventure/6823574522?i=6823574525" target="_blank" rel="noopener">Apple Music <span class="ext">↗</span></a>
+          </div>
         </li>
+
         <li class="track">
           <span class="num">02</span>
           <span class="title">Take me to your castle</span>
-          <span class="dur">3:03</span>
+          <span class="dur">3:02</span>
           <p class="blurb">A love song that asks to be let in — dreamy, melodic, three minutes.</p>
+          <div class="track-actions">
+            <div class="preview" data-preview="assets/previews/take-me-to-your-castle.mp3" data-title="Take me to your castle">
+              <button type="button" aria-label="Play 20-second preview of Take me to your castle" aria-pressed="false">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              </button>
+              <span class="bar" aria-hidden="true"><i></i></span>
+              <span class="time">0:20 preview</span>
+            </div>
+            <a class="store" href="https://open.spotify.com/track/5f2ejVJvtX4lqKo6Z8K2mY" target="_blank" rel="noopener">Spotify <span class="ext">↗</span></a>
+            <a class="store" href="https://music.apple.com/us/album/take-me-to-your-castle/6797406247?i=6797406248" target="_blank" rel="noopener">Apple Music <span class="ext">↗</span></a>
+          </div>
         </li>
+
         <li class="track">
           <span class="num">03</span>
           <span class="title">Send me a message</span>
-          <span class="dur">3:05</span>
+          <span class="dur">3:04</span>
           <p class="blurb">The song you play while waiting for a reply.</p>
+          <div class="track-actions">
+            <div class="preview" data-preview="assets/previews/send-me-a-message.mp3" data-title="Send me a message">
+              <button type="button" aria-label="Play 20-second preview of Send me a message" aria-pressed="false">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              </button>
+              <span class="bar" aria-hidden="true"><i></i></span>
+              <span class="time">0:20 preview</span>
+            </div>
+            <a class="store" href="https://open.spotify.com/track/4YqSrMVnBAW97yAqnK6qt0" target="_blank" rel="noopener">Spotify <span class="ext">↗</span></a>
+            <a class="store" href="https://music.apple.com/us/album/send-me-a-message/6794824232?i=6794824233" target="_blank" rel="noopener">Apple Music <span class="ext">↗</span></a>
+          </div>
         </li>
+
         <li class="track">
           <span class="num">04</span>
           <span class="title">The Compass in My Heart</span>
-          <span class="dur">5:21</span>
+          <span class="dur">5:20</span>
           <p class="blurb">The longest and quietest of the five — a five-minute turn inward.</p>
+          <div class="track-actions">
+            <div class="preview" data-preview="assets/previews/the-compass-in-my-heart.mp3" data-title="The Compass in My Heart">
+              <button type="button" aria-label="Play 20-second preview of The Compass in My Heart" aria-pressed="false">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              </button>
+              <span class="bar" aria-hidden="true"><i></i></span>
+              <span class="time">0:20 preview</span>
+            </div>
+            <a class="store" href="https://open.spotify.com/track/4bOx4srYQGVoDnJAU6dS02" target="_blank" rel="noopener">Spotify <span class="ext">↗</span></a>
+            <a class="store" href="https://music.apple.com/us/album/the-compass-in-my-heart/6794813953?i=6794813954" target="_blank" rel="noopener">Apple Music <span class="ext">↗</span></a>
+          </div>
         </li>
+
         <li class="track">
           <span class="num">05</span>
           <span class="title">Hypocrisy</span>
-          <span class="dur">2:02</span>
+          <span class="dur">2:01</span>
           <p class="blurb">Two minutes of Eastcoast hip hop, written line for line, with a video whose story was written by the artist.</p>
           <span class="flag">Single · Music video</span>
+          <div class="track-actions">
+            <div class="preview" data-preview="assets/previews/hypocrisy.mp3" data-title="Hypocrisy">
+              <button type="button" aria-label="Play 20-second preview of Hypocrisy" aria-pressed="false">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              </button>
+              <span class="bar" aria-hidden="true"><i></i></span>
+              <span class="time">0:20 preview</span>
+            </div>
+            <a class="store" href="https://open.spotify.com/track/5pLaIJdTIxDV7hLK8L7oi2" target="_blank" rel="noopener">Spotify <span class="ext">↗</span></a>
+            <a class="store" href="https://music.apple.com/us/album/hypocrisy/6787803323?i=6787803324" target="_blank" rel="noopener">Apple Music <span class="ext">↗</span></a>
+          </div>
         </li>
+
+        <li class="track">
+          <span class="num">06</span>
+          <span class="title">Palace of Fantasy</span>
+          <span class="dur">4:01</span>
+          <p class="blurb">The newest song — the castle seen from the inside, built slowly and lit from below.</p>
+          <span class="flag new">New · preview first</span>
+          <div class="track-actions">
+            <div class="preview" data-preview="assets/previews/palace-of-fantasy.mp3" data-title="Palace of Fantasy">
+              <button type="button" aria-label="Play 20-second preview of Palace of Fantasy" aria-pressed="false">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              </button>
+              <span class="bar" aria-hidden="true"><i></i></span>
+              <span class="time">0:20 preview</span>
+            </div>
+          </div>
+        </li>
+
       </ol>
     </div>
   </section>
@@ -367,7 +533,7 @@
 
         <div class="video-copy">
           <h3>Hypocrisy</h3>
-          <p class="video-meta">2:02 · Eastcoast hip hop</p>
+          <p class="video-meta">2:01 · Eastcoast hip hop</p>
           <p>The one video on the channel so far — a two-minute track with a story that was planned before a single frame was shot.</p>
           <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=AKMVQ10h-Qc" target="_blank" rel="noopener">Watch on YouTube ↗</a>
         </div>
@@ -381,7 +547,7 @@
       <div>
         <p class="quote">A castle is a place you build so that someone can knock on the door.</p>
         <p>icecastle is a one-person project. The lyrics, the titles and the stories behind the videos are written by the artist; the production is made with AI music tools and then shaped, edited and released by hand.</p>
-        <p>Five songs so far, moving between indie, dream pop and Eastcoast hip hop. They share one habit: start with a plain sentence, then let the music take as long as it needs to say it.</p>
+        <p>Five singles so far, moving between indie, dream pop and Eastcoast hip hop, and a sixth song, <em>Palace of Fantasy</em>, just finished. They share one habit: start with a plain sentence, then let the music take as long as it needs to say it.</p>
         <p class="fine">New songs and videos are published on the official YouTube channel.</p>
       </div>
     </div>
@@ -397,9 +563,12 @@
         <a href="#music">Music</a>
         <a href="#video">Video</a>
         <a href="#about">About</a>
+        <a href="https://open.spotify.com/artist/5RXkSGfdiQGZ4tL8o5khtB" target="_blank" rel="noopener">Spotify ↗</a>
+        <a href="https://music.apple.com/us/artist/icecastle/6787643953" target="_blank" rel="noopener">Apple Music ↗</a>
         <a href="https://www.youtube.com/@icecastlemusic" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
     </div>
+    <p class="footer-note">Previews are 20-second excerpts. Full songs are available on Spotify and Apple Music.</p>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> icecastle. All rights reserved.</span>
       <span>Official site · soulcompany10.github.io/icecastle</span>
@@ -409,6 +578,99 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script>
+(function () {
+  var audio = new Audio();
+  audio.preload = 'none';
+  var current = null;
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.round(sec));
+    return '0:' + (sec < 10 ? '0' + sec : sec);
+  }
+  function setBar(box, ratio) {
+    var bar = box.querySelector('.bar i');
+    if (bar) bar.style.width = (ratio * 100).toFixed(2) + '%';
+  }
+  function reset(box) {
+    if (!box) return;
+    box.classList.remove('is-playing');
+    var btn = box.querySelector('button');
+    if (btn) btn.setAttribute('aria-pressed', 'false');
+    var t = box.querySelector('.time');
+    if (t) t.textContent = '0:20 preview';
+    setBar(box, 0);
+  }
+
+  var boxes = [].slice.call(document.querySelectorAll('.preview'));
+  boxes.forEach(function (box) {
+    var btn = box.querySelector('button');
+    var time = box.querySelector('.time');
+    var src = box.getAttribute('data-preview');
+    if (!btn) return;
+
+    btn.addEventListener('click', function () {
+      if (current === box && !audio.paused) {
+        audio.pause();
+        return;
+      }
+      if (current !== box) {
+        reset(current);
+        current = box;
+        audio.src = src;
+      }
+      box.classList.add('is-playing');
+      btn.setAttribute('aria-pressed', 'true');
+      var p = audio.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          reset(box);
+          if (time) time.textContent = 'Tap again';
+        });
+      }
+    });
+
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+    });
+  });
+
+  audio.addEventListener('timeupdate', function () {
+    if (!current || !audio.duration) return;
+    var d = audio.duration;
+    setBar(current, Math.min(1, audio.currentTime / d));
+    var time = current.querySelector('.time');
+    if (time) time.textContent = fmt(Math.max(0, d - audio.currentTime)) + ' left';
+  });
+
+  audio.addEventListener('pause', function () {
+    if (!current) return;
+    current.classList.remove('is-playing');
+    var btn = current.querySelector('button');
+    if (btn) btn.setAttribute('aria-pressed', 'false');
+    if (audio.currentTime === 0) {
+      var t = current.querySelector('.time');
+      if (t) t.textContent = '0:20 preview';
+    } else {
+      var t2 = current.querySelector('.time');
+      if (t2 && audio.duration) t2.textContent = fmt(Math.max(0, audio.duration - audio.currentTime)) + ' left';
+    }
+  });
+
+  audio.addEventListener('play', function () {
+    if (!current) return;
+    current.classList.add('is-playing');
+    var btn = current.querySelector('button');
+    if (btn) btn.setAttribute('aria-pressed', 'true');
+  });
+
+  audio.addEventListener('ended', function () {
+    if (!current) return;
+    reset(current);
+    audio.currentTime = 0;
+  });
+})();
 </script>
 </body>
 </html>
